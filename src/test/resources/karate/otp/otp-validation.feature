@@ -138,3 +138,36 @@ Feature: OTP email request validation
     And match response.status == 'FAILED'
     And match response.message == 'Invalid request'
     And match response.expiryMinutes == 'Expiry minutes cannot exceed 30'
+
+  
+  Scenario: Reject a missing OTP purpose
+    Given path 'api/email/send-otp'
+    And request
+      """
+      {
+        "to": "student@example.test",
+        "otp": "483921",
+        "expiryMinutes": 5
+      }
+      """
+    When method post
+    Then status 400
+    And match response.status == 'FAILED'
+    And match response.message == 'Invalid request'
+    And match response.purpose == 'Purpose must be REGISTRATION or PASSWORD_RESET'
+
+  Scenario: Reject missing OTP expiry
+    Given path 'api/email/send-otp'
+    And request
+      """
+      {
+        "to": "student@example.test",
+        "otp": "483921",
+        "purpose": "REGISTRATION"
+      }
+      """
+    When method post
+    Then status 400
+    And match response.status == 'FAILED'
+    And match response.message == 'Invalid request'
+    And match response.expiryMinutes == 'Expiry minutes is required'
