@@ -54,6 +54,15 @@
             <scope>test</scope>
         </dependency>
         
+
+<!-- Karate API Testing with JUnit 5 -->
+<dependency>
+    <groupId>io.karatelabs</groupId>
+    <artifactId>karate-junit5</artifactId>
+    <version>1.5.1</version>
+    <scope>test</scope>
+</dependency>
+
     </dependencies>
 
     <build>
